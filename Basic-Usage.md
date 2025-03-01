@@ -9,20 +9,20 @@
 >> Note that this object name (sss) will be used throughout this information but any normal name can be used.  
 >> The namespace "sss" is separate and is the namespace of the sound system. This is the shortcut namespace; the full namespace is sfmlSoundSystem and the full namespace can always be used. However, if you wish to stop the shortcut namespace from being created (e.g. to avoid a clash with another namespace), you can simply define "SFMLSOUNDSYSTEM_NO_NAMESPACE_SHORTCUT" before including the sound system (i.e. `#define SFMLSOUNDSYSTEM_NO_NAMESPACE_SHORTCUT`)
 
-## Link the musics
+## Open the musics
 Here, we simply inform SSS where the music file is so that it can stream from it:
 
->> This does not load the music into memory; it simply links to it so the music file (on file or in memory) needs to stay available as long as it is needed.
+>> This does not load the music into memory; it simply opens/links to it so the music file (on file or in memory) needs to stay available as long as it is needed.
 
 ```c++
-sss.linkMusic("song 1", "music001.ogg");
-sss.linkMusic("song 2", "music002.ogg");
-sss.linkMusic("song 3", "music003.ogg");
-sss.linkMusic("song 4", "music004.ogg");
-sss.linkMusic("song 5", "music005.ogg");
+sss.openMusic("song 1", "music001.ogg");
+sss.openMusic("song 2", "music002.ogg");
+sss.openMusic("song 3", "music003.ogg");
+sss.openMusic("song 4", "music004.ogg");
+sss.openMusic("song 5", "music005.ogg");
 ```
 
-Of course, you may have loaded (copied) that file into memory. You can link that memory block instead of an actual file:
+Of course, you may have loaded (copied) that file into memory. You can open/link that memory block instead of an actual file:
 
 ```c++
 std::vector<char> memoryBlockMusic1;
@@ -33,15 +33,15 @@ std::vector<char> memoryBlockMusic5;
 
 /// .. copy files to memory blocks
 
-sss.linkMusic("song 1", memoryBlockMusic1);
-sss.linkMusic("song 2", memoryBlockMusic2);
-sss.linkMusic("song 3", memoryBlockMusic2);
-sss.linkMusic("song 4", memoryBlockMusic2);
-sss.linkMusic("song 5", memoryBlockMusic2);
+sss.openMusic("song 1", memoryBlockMusic1);
+sss.openMusic("song 2", memoryBlockMusic2);
+sss.openMusic("song 3", memoryBlockMusic2);
+sss.openMusic("song 4", memoryBlockMusic2);
+sss.openMusic("song 5", memoryBlockMusic2);
 ```
 
 >> Note that the format of the file must still be completely intact within the memory block so that the memory block acts as a file; SSS simply streams directly from the memory block as if it was a file.
->> To link to a memory block, we can pass a reference of a vector of chars. You must remember this; you may want to create the memory block as a vector of chars (simpler and safe) or reinterpret a different memory block.
+>> To open/link to a memory block, we can pass a reference of a vector of chars. You must remember this; you may want to create the memory block as a vector of chars (simpler and safe) or reinterpret a different memory block.
 
 ## Load The Sounds
 With the sounds (for effects, for example), we do actually load the sounds into sound buffers within the sound system. This means that the sounds are all stored within SSS and do not link elsewhere.  
@@ -135,7 +135,7 @@ To get the current playing position of the music currently playing:
 `sf::Time currentMusicTime{ sss.getCurrentMusicPosition() };`
 
 To get the currently set maximum number of voices:  
-`unsigned int maxVoices{ sss.getMaximumNumberOfVoices };`
+`std::size_t maxVoices{ sss.getMaximumNumberOfVoices };`
 
 To get the ID of the currently playing music:  
 `std::string musicId = sss.getCurrentMusic();`
@@ -144,7 +144,7 @@ To get the current status of the current music:
 `sf::SoundSource::Status currentMusicStatus{ getCurrentMusicStatus() };`
 
 To get the current number of sounds playing:  
-`unsigned int numberOfSoundsPlaying{ sss.getNumberOfSoundPlaying };`
+`std::size_t numberOfSoundsPlaying{ sss.getNumberOfSoundPlaying };`
 
 To find out whether or not the current music is currently paused:  
 `bool musicIsCurrentlyPaused{ sss.getIsCurrentlyPaused() };`
