@@ -118,7 +118,7 @@ Restarting music will start the current music playing from the beginning. This w
 When playing sounds, they play in poly-phony - they play together, not stopping the others. There is, however, a maximum number of sounds that can be played at once and if that is exceeded, the new sound will not be played (and playSound returns a false value).
 
 The default number of voices (sounds playing at once) is 64. You can set this maximum to any value you would like if you need very many sounds to play at once or just want to restrict the number:  
-`sss.setMaximumNumberOfVoices(128u);`
+`sss.setMaxNumberOfVoices(128u);`
 
 # Important
 ## Update
@@ -135,7 +135,7 @@ To get the current playing position of the music currently playing:
 `sf::Time currentMusicTime{ sss.getCurrentMusicPosition() };`
 
 To get the currently set maximum number of voices:  
-`std::size_t maxVoices{ sss.getMaximumNumberOfVoices };`
+`std::size_t maxVoices{ sss.getMaxNumberOfVoices };`
 
 To get the ID of the currently playing music:  
 `std::string musicId = sss.getCurrentMusic();`
@@ -147,7 +147,7 @@ To get the current number of sounds playing:
 `std::size_t numberOfSoundsPlaying{ sss.getNumberOfSoundPlaying };`
 
 To find out whether or not the current music is currently paused:  
-`bool musicIsCurrentlyPaused{ sss.getIsCurrentlyPaused() };`
+`bool isMusicCurrentlyPaused{ sss.getIsCurrentlyPaused() };`
 
 To get a direct reference to the sound buffer stored by SSS:  
 `sf::SoundBuffer& soundBuffer{ sss.getBuffer("sound 1") };`
